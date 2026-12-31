@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f36">
+<title>UltimateUltimate Battle 22: Dragon Ball Z PS1 patch</title>
+<meta name="description" content="The free patch that rebuilds Dragon Ball Z: Ultimate Battle 22 on PS1, in English: 60 frames per second, real Kamehamehas, combos and a Story mode.">
+<link rel="canonical" href="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/en/">
+<link rel="alternate" hreflang="fr" href="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/">
+<link rel="alternate" hreflang="en" href="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/en/">
+<link rel="alternate" hreflang="x-default" href="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="UltimateUltimate Battle 22">
+<meta property="og:url" content="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/en/">
+<meta property="og:title" content="UltimateUltimate Battle 22">
+<meta property="og:description" content="Ultimate Battle 22 on PS1, rebuilt by a fan: 60 frames per second, real Kamehamehas, combos, a Story mode. Watch the trailer and patch your disc.">
+<meta property="og:image" content="https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/video/trailer.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The title screen of UltimateUltimate Battle 22">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/#jeu","name":"UltimateUltimate Battle 22","alternateName":["Dragon Ball Z: Ultimate Battle 22, fan version 2.0","DBZ Ultimate Battle 22 romhack"],"url":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/","image":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/video/trailer.jpg","description":"Free fan patch for the US and French PS1 discs of Dragon Ball Z: Ultimate Battle 22.","gamePlatform":"PlayStation","genre":"Fighting","inLanguage":["fr","en"],"softwareVersion":"2.0","isAccessibleForFree":true,"author":{"@type":"Person","name":"Soaresden","url":"https://github.com/soaresden"}},{"@type":"VideoObject","name":"UltimateUltimate Battle 22: the trailer","description":"Ultimate Battle 22 on PS1 before and after the patch: beams, combos, Story mode, tournament, and a Goku vs Vegeta match.","thumbnailUrl":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/video/trailer.jpg","contentUrl":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/video/trailer.mp4","uploadDate":"2026-12-31T12:00:00+01:00","duration":"PT3M18S","inLanguage":"en","about":{"@id":"https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/#jeu"}}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.35' cy='.3'%3E%3Cstop stop-color='%23fff0a8'/%3E%3Cstop offset='.5' stop-color='%23ffa51f'/%3E%3Cstop offset='1' stop-color='%23c84a00'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23a)'/%3E%3Cg fill='%23d01818'%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Ccircle cx='9' cy='16' r='2.6'/%3E%3Ccircle cx='23' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='23' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@property --f{syntax:"<length>";inherits:true;initial-value:0px}
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+:root{color-scheme:dark;--nuit:#0b0f36;--or:#ffb932;--jaune:#ffe27a;--feu:#f2541b;--rouge:#e02a1a;--clair:#eef2ff;--titre:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif-condensed,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+html{font-size:clamp(12px,min(1.22vw,2.2vh),24px)}
+body{height:100dvh;background:var(--nuit);color:var(--clair);font:1rem/1.42 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"scene panneau";animation:flotte 6s ease-in-out infinite,tourne 90s linear infinite}
+@keyframes flotte{50%{--f:-.7rem}}
+@keyframes tourne{to{--a:20deg}}
+.rayons{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 27% 60%,#0000 0 18%,#1a0600b8 78%),repeating-conic-gradient(from var(--a) at 27% 60%,#c9620f 0 10deg,#7e2f0b 10deg 20deg)}
+/* la scene : Baba sur sa boule, la video dedans */
+.scene{grid-area:scene;position:relative;padding:max(1rem,env(safe-area-inset-top)) 2.4rem max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+.scene svg{position:absolute;inset:1rem 2.4rem 1rem 1rem;width:calc(100% - 3.4rem);height:calc(100% - 2rem);translate:0 var(--f);overflow:visible}
+.boule{position:fixed;z-index:3;border-radius:50%;overflow:hidden;translate:0 var(--f);background:radial-gradient(circle at 50% 42%,#bff6f2,#37bcc4 45%,#0c6f86 78%,#074a63);transition:left .55s cubic-bezier(.3,.9,.3,1),top .55s cubic-bezier(.3,.9,.3,1),width .55s cubic-bezier(.3,.9,.3,1),height .55s cubic-bezier(.3,.9,.3,1),border-radius .55s}
+.boule.fixe{transition:none}
+.boule video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;-webkit-mask:linear-gradient(#0000 21.5%,#000 27%,#000 73%,#0000 78.5%);mask:linear-gradient(#0000 21.5%,#000 27%,#000 73%,#0000 78.5%)}
+.verre{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 .22rem #0d1c2c,inset 0 0 2.6rem .5rem #0a5f78cc,inset -1.2rem -1.6rem 3rem #06384fcc;background:radial-gradient(ellipse 13% 8% at 27% 17%,#fffffff2 60%,#fff0 100%),radial-gradient(ellipse 5% 3.4% at 41% 9.5%,#ffffffe0 60%,#fff0 100%),radial-gradient(ellipse 34% 7% at 58% 93%,#c9fffa80,#fff0)}
+.lire{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+.lire i{width:clamp(3.4rem,24%,7rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff3b8,#ffae27 42%,#d9560a 88%);box-shadow:0 .3rem 1.4rem #0009,0 0 0 .22rem #fff8;transition:scale .15s}
+.lire i::before{content:"";width:0;height:0;border:solid #0000;border-width:.95em 0 .95em 1.55em;border-left-color:#b3130c;margin-left:.4em;font-size:clamp(.8rem,1.4rem,2rem)}
+.lire:hover i{scale:1.07}
+.boule.joue .lire i{opacity:0}
+.boule.plein{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;translate:0;z-index:20;background:#000}
+.plein video{-webkit-mask:none;mask:none}.plein .verre{display:none}.plein.joue .lire{display:none}
+.boule:fullscreen{width:100%;height:100%}
+.coin{position:absolute;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));display:none;gap:.6rem;align-items:center;z-index:2}
+.plein .coin{display:flex}
+.b.monte{position:absolute;left:50%;bottom:max(9%,env(safe-area-inset-bottom));translate:-50%;display:none;z-index:2;font-size:clamp(1.7rem,6.4vmin,3.6rem);padding:.5em .8em;color:#fff;background:linear-gradient(#ffc23a,#f2541b);box-shadow:inset 0 0 0 .14rem #fff3b8,0 .4rem 1.6rem #000a;text-shadow:0 .08em 0 #8a1a06;animation:appel 1.1s ease-in-out infinite alternate}
+.plein.muet .b.monte{display:block}.plein.muet .lire{display:grid}.plein.muet .lire i{display:none}
+@keyframes appel{to{scale:1.09}}
+.grand{position:fixed;z-index:4;translate:-50% var(--f)}
+.boule.muet~.grand{color:#fff;background:linear-gradient(#ffc23a,#f2541b);box-shadow:inset 0 0 0 .1rem #fff3b8;text-shadow:0 .08em 0 #8a1a06}
+h1{display:contents}
+/* le panneau, comme les options du jeu */
+.panneau{grid-area:panneau;position:relative;isolation:isolate;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);filter:drop-shadow(-.9rem 0 1.6rem #0008)}
+.panneau::before,.panneau::after{content:"";position:absolute;inset:0 0 0 -2.4rem;z-index:-1;clip-path:polygon(3.4rem 0,100% 0,100% 100%,0 100%);background:var(--or)}
+.panneau::after{left:-2.1rem;background:radial-gradient(circle at 85% 0,#2b3fb4 0,#0000 60%),linear-gradient(#1b2476,#0a0c30)}
+.logo{grid-row:1;width:min(84%,33rem);height:auto;display:block;margin:max(1.2rem,env(safe-area-inset-top)) 0 0 3rem;overflow:visible}
+.langue{position:absolute;top:max(.8rem,env(safe-area-inset-top));right:max(.9rem,env(safe-area-inset-right));z-index:1;min-width:40px;justify-content:center}.b.langue.fort{font-size:1.2rem;padding:.6rem .8rem;min-height:40px}
+.vues{grid-row:2;position:relative;padding:.6rem 2.2rem .6rem 2.2rem;display:grid;align-items:center;overflow:hidden}
+.vue{grid-area:1/1;max-height:100%}
+.vue[hidden]{display:none}
+.menu{list-style:none;padding:0;display:grid;gap:.35rem}
+.menu button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:3.8rem 1fr;align-items:center;gap:.8rem;font:italic 3.5rem/1.12 var(--titre);letter-spacing:.02em;min-height:44px;width:100%}
+.menu span,.t{background:linear-gradient(#fff2a0 12%,#ffbe30 46%,#ff8d10 56%,#e2420c 92%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 .06em 0 #4a0d04) drop-shadow(.03em 0 0 #4a0d04) drop-shadow(-.03em 0 0 #4a0d04);padding-right:.2em;justify-self:start}
+.menu [aria-current=true] span{background-image:linear-gradient(#ffb09a,#f0402a 45%,#c80f10);filter:drop-shadow(0 .035em 0 #fff) drop-shadow(0 -.035em 0 #fff) drop-shadow(.035em 0 0 #fff) drop-shadow(-.035em 0 0 #fff)}
+.menu svg{width:3.7rem;height:3.7rem;opacity:0;scale:.6;transition:.16s}
+.menu [aria-current=true] svg{opacity:1;scale:1}
+.bas{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:max(3.1rem,44px);padding:.3rem max(1.4rem,env(safe-area-inset-right)) max(.3rem,env(safe-area-inset-bottom)) 1.2rem;border-top:.14rem solid #fff;box-shadow:0 -.2rem 0 #0a0c30;background:#070a26;margin-left:-1.4rem}
+#dit{color:var(--jaune);font-weight:700;line-height:1.25}
+.b{font:italic 1.2rem/1 var(--titre);letter-spacing:.03em;border:0;cursor:pointer;color:var(--clair);background:#16206c;padding:.6rem .95rem;min-height:40px;border-radius:.2rem;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 .09rem #5d74e6}
+.b[hidden]{display:none}
+.b:hover{background:#2433a0}
+.b.fort{background:linear-gradient(#ffab22,#e8500c);box-shadow:inset 0 0 0 .09rem #ffd76a,0 .22rem 0 #7d1f02;font-size:1.5rem;padding:.75rem 1.4rem;min-height:46px}
+.b.fort:hover{background:linear-gradient(#ffbd45,#f2641c)}
+:focus-visible{outline:.18rem solid var(--jaune);outline-offset:.15rem}
+.menu button:focus-visible{outline:0}
+.t{font:italic 2.4rem/1.15 var(--titre);letter-spacing:.02em;margin-bottom:.6rem;display:block;width:fit-content}
+p{text-wrap:pretty}b{font-weight:700;color:#fff}
+/* jouer */
+.pas{list-style:none;padding:0;display:grid;gap:.45rem;margin-bottom:1rem}
+.pas li{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:center}.pas svg{width:2.2rem;height:2.2rem}
+.fente{max-width:36rem}
+.fente h3{font:italic 1.25rem/1 var(--titre);letter-spacing:.03em;color:#fff;background:linear-gradient(#ff9a1c,#c23a0a);padding:.5rem .9rem;clip-path:polygon(0 0,calc(100% - .9rem) 0,100% 100%,0 100%)}
+.fente>div{background:linear-gradient(#1e2768,#0e103c);border-bottom:.2rem solid #c23a0a;padding:1.1rem .9rem;min-height:9.6rem;display:grid;place-items:center;text-align:center;align-content:center;gap:.7rem}
+.fente.survol>div{background:linear-gradient(#b0480f,#551505)}
+.fente p{line-height:1.3}
+.ki{width:min(100%,24rem);height:1.5rem;background:#120a1c;border:.14rem solid var(--jaune);padding:.12rem}
+.ki i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8341c,#ffc21a 55%,#46d02c);background-size:24rem 100%;transition:width .15s}
+[data-etat] .quand{display:none}[data-etat=pret] .pret,[data-etat=marche] .marche,[data-etat=fini] .fini,[data-etat=rate] .rate{display:contents}
+.ligne{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+#v-jouer:has([data-etat=fini]) .petit{display:none}
+.gros{font:italic 1.6rem/1.15 var(--titre);letter-spacing:.02em}
+.petit{font-size:.86rem;opacity:.85;margin-top:.8rem;max-width:36rem}
+/* nouveautes : les sept boules */
+.sept{display:flex;gap:.5rem;margin-top:.9rem}
+.sept button{all:unset;cursor:pointer;width:clamp(36px,3.3rem,60px);aspect-ratio:1;border-radius:50%;filter:grayscale(1) brightness(.5);transition:.18s}
+.sept button svg{display:block;width:100%;height:100%}
+.sept button.vue_{filter:none;opacity:.78}.sept button[aria-selected=true]{filter:drop-shadow(0 0 .6rem #ffb932);opacity:1;scale:1.13}
+.fiche{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+.fiche img{width:100%;height:auto;aspect-ratio:320/232;display:block;border:.18rem solid var(--or);background:#000}
+.fiche p{font-size:1.08rem}
+/* touches */
+table{border-collapse:collapse;width:100%;max-width:40rem}td{padding:.4rem 0;border-top:1px solid #ffffff26;line-height:1.25;vertical-align:middle}tr:first-child td{border-top:0}td:first-child{width:44%;padding-right:.8rem;white-space:nowrap}
+kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;padding:0 .4rem;border-radius:.3rem;background:#dfe5f7;color:#141a44}
+kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem;line-height:1;background:#3d63c4}kbd.o{background:#c93636}kbd.c{background:#c04a93}kbd.r{background:#23946c}
+/* aide */
+.faq{max-width:40rem}
+.faq button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:700;padding:.35rem 0;display:flex;justify-content:space-between;gap:1rem;width:100%;min-height:max(2.4rem,36px);align-items:center}
+.faq button::after{content:"+";font-size:1.5rem;line-height:1;color:var(--or)}.faq [aria-expanded=true]{color:var(--jaune)}.faq [aria-expanded=true]::after{content:"–"}
+.faq div{border-top:1px solid #ffffff26}.faq div:first-child{border:0}.faq p{padding-bottom:.55rem}.faq button[aria-expanded=false]+p{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* telephone debout : Baba en haut, le menu dessous ; une rubrique ouverte prend toute la place */
+@media(max-aspect-ratio:1/1){
+ html{font-size:clamp(11.5px,min(4vw,2.05vh),24px)}
+ body{grid-template:minmax(0,1.08fr) minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"scene" "panneau"}
+ .rayons{background:radial-gradient(circle at 50% 34%,#0000 0 24%,#1a0600b8 90%),repeating-conic-gradient(from var(--a) at 50% 34%,#c9620f 0 10deg,#7e2f0b 10deg 20deg)}
+ .scene{padding:0}.scene svg{inset:.6rem 1rem 1.9rem;width:calc(100% - 2rem);height:calc(100% - 2.5rem)}
+ .panneau{filter:drop-shadow(0 -.6rem 1rem #0007)}
+ .panneau::before{inset:-1.6rem 0 0;clip-path:polygon(0 1.6rem,100% 0,100% 100%,0 100%)}.panneau::after{inset:-1.35rem 0 0;clip-path:polygon(0 1.6rem,100% 0,100% 100%,0 100%)}
+ .logo{width:min(66%,20rem);margin:.5rem auto 0}
+ .vues{padding:.2rem 1.2rem .3rem}.bas{margin-left:0;padding-left:1.2rem}
+ .menu{gap:0}.menu button{font-size:min(2.7rem,4.7vh);min-height:min(44px,5.6vh);grid-template-columns:2.8rem 1fr}.menu svg{width:2.7rem;height:2.7rem}
+ body:not([data-vue=menu]){grid-template:0 minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"scene" "panneau"}
+ body:not([data-vue=menu]) .scene,body:not([data-vue=menu]) .boule:not(.plein),body:not([data-vue=menu]) .grand{visibility:hidden}
+ body:not([data-vue=menu]) .panneau::before{inset:0;clip-path:none;background:#0a0c30}body:not([data-vue=menu]) .panneau::after{inset:0;clip-path:none}
+ body:not([data-vue=menu]) .logo{width:min(56%,18rem);margin:max(1rem,env(safe-area-inset-top)) auto .2rem}
+ .fiche{grid-template-columns:1fr;gap:.8rem}.fiche img{max-height:42vh;width:auto;max-width:100%;margin:auto}.sept{justify-content:space-between}
+ .fente,.pas,table,.faq,.petit{max-width:none}
+ #v-jouer:has(.fente:not([data-etat=pret])) :is(.pas,.petit){display:none}
+}
+@media(max-aspect-ratio:1/1) and (max-height:520px){body[data-vue=menu] .logo{width:46%}}
+/* telephone couche */
+@media(min-aspect-ratio:1/1) and (max-height:480px){
+ html{font-size:clamp(9.5px,min(1.45vw,2.95vh),14px)}
+ .logo{width:14rem;margin-top:.5rem}.vues{padding-block:.2rem}.t{font-size:1.9rem;margin-bottom:.3rem}
+ body:not([data-vue=menu]) :is(.logo,.langue){display:none}
+ .menu{gap:0}.menu button{min-height:36px;font-size:2.9rem}
+ .fente>div{min-height:7rem;padding:.6rem}.pas{gap:.2rem;margin-bottom:.5rem}.pas svg{width:1.7rem;height:1.7rem}td{padding:.14rem 0}kbd{height:1.6rem;min-width:1.6rem}.faq button{min-height:34px;padding:0}.faq p{padding-bottom:.3rem;line-height:1.3}.sept{margin-top:.5rem}.petit{margin-top:.4rem}.fiche img{max-height:52vh;width:auto;max-width:100%}.fiche .t{font-size:1.7rem}
+ #v-jouer:has(.fente:not([data-etat=pret])) :is(.pas,.petit){display:none}
+}
+@media(prefers-reduced-motion:reduce){body{animation:none}.boule,.ki i,.menu svg,.sept button{transition:none}}
+</style>
+</head>
+<body data-vue="menu">
+<div class="rayons" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g" cx=".36" cy=".3" r=".82"><stop offset="0" stop-color="#fff6c4"/><stop offset=".32" stop-color="#ffc545"/><stop offset=".68" stop-color="#f58a12"/><stop offset="1" stop-color="#b43c00"/></radialGradient>
+<path id="e" d="M0-10 2.6-3.4 9.5-3.1 4.1 1.2 5.9 8.1 0 4.2-5.9 8.1-4.1 1.2-9.5-3.1-2.6-3.4z" fill="#d3170f"/>
+<symbol id="b0" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#g)" stroke="#7a2600" stroke-width="2.5"/><ellipse cx="34" cy="22" rx="15" ry="8" fill="#fff" opacity=".75" transform="rotate(-28 34 22)"/></symbol>
+<symbol id="b1" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(50 52) scale(2.1)"/></symbol>
+<symbol id="b2" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(36 44) scale(1.35)"/><use href="#e" transform="translate(64 57) scale(1.35)"/></symbol>
+<symbol id="b3" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(50 34) scale(1.2)"/><use href="#e" transform="translate(34 61) scale(1.2)"/><use href="#e" transform="translate(66 61) scale(1.2)"/></symbol>
+<symbol id="b4" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(50 30) scale(0.95)"/><use href="#e" transform="translate(30 51) scale(0.95)"/><use href="#e" transform="translate(70 51) scale(0.95)"/><use href="#e" transform="translate(50 72) scale(0.95)"/></symbol>
+<symbol id="b5" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(50 29) scale(0.95)"/><use href="#e" transform="translate(29 46) scale(0.95)"/><use href="#e" transform="translate(71 46) scale(0.95)"/><use href="#e" transform="translate(38 70) scale(0.95)"/><use href="#e" transform="translate(62 70) scale(0.95)"/></symbol>
+<symbol id="b6" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(39 30) scale(0.95)"/><use href="#e" transform="translate(61 30) scale(0.95)"/><use href="#e" transform="translate(27 51) scale(0.95)"/><use href="#e" transform="translate(73 51) scale(0.95)"/><use href="#e" transform="translate(39 72) scale(0.95)"/><use href="#e" transform="translate(61 72) scale(0.95)"/></symbol>
+<symbol id="b7" viewBox="0 0 100 100"><use href="#b0"/><use href="#e" transform="translate(39 29) scale(0.95)"/><use href="#e" transform="translate(61 29) scale(0.95)"/><use href="#e" transform="translate(26 51) scale(0.95)"/><use href="#e" transform="translate(50 51) scale(0.95)"/><use href="#e" transform="translate(74 51) scale(0.95)"/><use href="#e" transform="translate(39 73) scale(0.95)"/><use href="#e" transform="translate(61 73) scale(0.95)"/></symbol>
+</defs></svg>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 600 860" id="baba">
+<ellipse cx="300" cy="852" rx="170" ry="10" fill="#0005"/>
+<circle id="verre" cx="300" cy="598" r="250" fill="#0c6f86"/>
+<g stroke="#140c18" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<!-- la robe : elle est assise, les genoux de chaque cote -->
+<path fill="#1d1826" d="M226 262C188 278 172 306 176 332 152 338 140 356 146 374 156 396 210 402 300 402S444 396 454 374C460 356 448 338 424 332 428 306 412 278 374 262z"/>
+<path fill="none" stroke="#4a4260" stroke-width="4" d="M176 334c22 22 64 30 100 24M424 334c-22 22-64 30-100 24M196 300c4-12 12-20 22-26M404 300c-4-12-12-20-22-26"/>
+<!-- les cheveux roses -->
+<path fill="#dd62ad" d="M206 166c-14 34-16 74-8 106l16-8 6 14 14-10 8 10 10-12h96l10 12 8-10 14 10 6-14 16 8c8-32 6-72-8-106z"/>
+<path fill="none" stroke="#9c3379" stroke-width="4" d="M212 190c-4 24-4 46 0 68M226 192c-3 26-2 48 2 72M388 190c4 24 4 46 0 68M374 192c3 26 2 48-2 72"/>
+<!-- le visage : large, ride, fache -->
+<path fill="#f3c48e" d="M236 170h128c10 24 14 50 8 72-6 24-34 40-72 40s-66-16-72-40c-6-22-2-48 8-72z"/>
+<path fill="#dd9f63" stroke="none" d="M238 172h124l4 16c-40 12-92 12-132 0z"/>
+<path fill="#f8d3a4" d="M300 204c-9 4-17 18-17 28 0 9 8 13 17 13s17-4 17-13c0-10-8-24-17-28z"/>
+<path fill="#fff" stroke-width="4" d="M246 206l40 10c-6 9-32 9-40-10zM354 206l-40 10c6 9 32 9 40-10z"/>
+<path fill="none" stroke-width="8" d="M240 198l50 16M360 198l-50 16"/>
+<path fill="none" stroke-width="4" d="M276 262c12-8 36-8 48 0"/>
+<path fill="none" stroke="#a9683a" stroke-width="3.5" d="M250 226c4 8 14 10 24 6M350 226c-4 8-14 10-24 6M262 240c-6 8-8 16-6 24M338 240c6 8 8 16 6 24M290 192v-8M310 192v-8M284 272c10 4 22 4 32 0"/>
+<!-- les manches et les mains jointes -->
+<path fill="#28213a" d="M226 296c-20 16-24 38-10 50 18 8 46 2 66-10l6-28c-20 2-44-2-62-12zM374 296c20 16 24 38 10 50-18 8-46 2-66-10l-6-28c20 2 44-2 62-12z"/>
+<path fill="#f3c48e" stroke-width="4" d="M280 306c4-10 36-10 40 0 6 14 4 30-6 36-8 4-20 4-28 0-10-6-12-22-6-36z"/>
+<path fill="none" stroke-width="3" d="M284 314h26M282 323h30M284 332h26M296 302c-4 4-4 8 0 10"/>
+<!-- le chapeau : pointe tombante, bande rouge, grand bord plat -->
+<path fill="#1d1826" d="M238 158c8-46 28-92 56-124 14-15 34-26 54-24-8 10-12 22-10 32 0 40 12 80 26 116z"/>
+<path fill="none" stroke="#4a4260" stroke-width="5" d="M262 116c8-26 22-52 40-70"/>
+<path fill="#ea3a1f" d="M240 128c38 10 84 10 118 0l8 32c-40 10-92 10-132 0z"/>
+<path fill="none" stroke="#a41d0c" stroke-width="4" d="M250 146c32 6 68 6 100 0"/>
+<path fill="#1d1826" d="M112 172c30-14 80-20 126-20 36 8 88 8 126 0 46 0 94 6 124 20 4 4 0 10-8 12-56 14-118 18-180 18s-124-4-180-18c-8-2-12-8-8-12z"/>
+<path fill="none" stroke="#4a4260" stroke-width="4" d="M150 176c44 10 96 14 150 14"/>
+</g></svg></div>
+<div class="boule fixe" id="boule"><video id="film" preload="none" playsinline poster="../video/trailer.jpg" src="../video/trailer.mp4" aria-label="The trailer"></video><div class="verre"></div><button class="lire" id="lire" aria-label="Play the trailer"><i></i></button><button class="b monte" id="monte">Sound on!</button><div class="coin"><button class="b" id="passer">Skip</button></div></div>
+<button class="b grand" id="grand">Full screen</button>
+<main class="panneau">
+<a class="b langue" id="langue" href="../" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<h1><svg class="logo" viewBox="-14 -20 812 262" role="img" aria-label="UltimateUltimate Battle 22, the patch for Dragon Ball Z: Ultimate Battle 22 on PS1"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffb52a"/><stop offset=".56" stop-color="#ff8a10"/><stop offset="1" stop-color="#d93a08"/></linearGradient><linearGradient id="l2" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" stop-color="#ffb49e"/><stop offset=".5" stop-color="#ee3a24"/><stop offset="1" stop-color="#b80d0d"/></linearGradient></defs>
+<g stroke-linejoin="round"><g fill="#0a0c30" stroke="#0a0c30" stroke-width="20"><path transform="translate(0 20)" d="M113.6 137 131.8 136.1Q140.4 135.7 144.6 136.8Q148.7 137.9 150.6 141.9Q152.5 145.8 150.7 154.9Q149.5 161 147.1 163.6Q144.7 166.1 138.8 167.7Q144.8 168.8 146.4 172Q148 175.2 146.6 182L145.3 188.5Q143.9 195.6 141.6 199.1Q139.3 202.6 135.5 204Q131.7 205.4 120.7 206L99.6 207ZM129.4 148.1 126.3 163.6Q127.5 163.5 128.2 163.5Q130.8 163.4 131.8 162Q132.8 160.7 134.1 154.4Q134.7 151.2 134.4 149.9Q134 148.6 133.1 148.3Q132.2 148 129.4 148.1ZM124.1 174.5 120.2 194.1Q124.1 193.8 125.4 192.7Q126.7 191.5 127.5 187.3L128.8 180.8Q129.7 176.3 128.9 175.4Q128.2 174.5 124.1 174.5ZM170.7 168.7 154.3 169.5 155 165.6Q156.4 159 158.6 155.3Q160.9 151.6 166.1 148.6Q171.2 145.6 178.6 145.2Q187.5 144.8 191.4 147.7Q195.2 150.6 195.2 155.1Q195.2 159.6 192.4 173.9L186.6 202.7L169.6 203.5L170.7 198.4Q168.4 201.6 165.6 203.2Q162.8 204.9 159.3 205.1Q154.7 205.3 151.4 202.9Q148.1 200.5 149.8 191.8L150.7 187.1Q152 180.7 154.5 178.2Q157 175.8 165.7 172.3Q175 168.5 175.8 167.3Q176.6 166.1 177.4 162.5Q178.3 158 177.9 156.7Q177.5 155.4 175.9 155.4Q174.1 155.5 173.5 156.7Q172.8 157.9 171.9 162.7ZM174.6 176.3Q169.8 179.5 168.7 181.6Q167.6 183.8 166.9 187.6Q166 192.1 166.3 193.4Q166.6 194.6 168.3 194.6Q170 194.5 170.7 193.4Q171.4 192.4 172.3 188.1ZM224.1 136.4 222.3 145.5 227 145.2 225.1 154.3 220.4 154.5 214.3 185.2Q213.2 190.9 213.6 191.5Q214.1 192.1 218.4 191.9L216.5 201.2L209.5 201.5Q203.5 201.8 201 201.5Q198.6 201.1 197 199.4Q195.4 197.7 195.4 195.4Q195.4 193.1 197.1 184.6L202.9 155.4L199.2 155.6L201 146.5L204.7 146.3L206.5 137.3ZM251 135.1 249.2 144.1 253.9 143.9 252.1 153 247.4 153.2 241.3 183.9Q240.1 189.5 240.6 190.2Q241.1 190.8 245.3 190.6L243.5 199.8L236.4 200.2Q230.5 200.5 228 200.1Q225.6 199.7 224 198Q222.4 196.3 222.4 194.1Q222.4 191.8 224.1 183.2L229.9 154.1L226.1 154.3L228 145.2L231.7 145L233.5 135.9ZM278.6 128.8 264.6 198.8 246.6 199.7 260.6 129.7ZM315.9 168.8 293.3 169.9 290.8 182.3Q290.1 186.2 290.4 187.3Q290.7 188.4 292.3 188.4Q294.3 188.3 295.3 186.7Q296.3 185.2 297.1 180.9L298.6 173.4L315.2 172.5L314.4 176.8Q313.3 182.1 312 185Q310.8 187.9 307.7 191.2Q304.6 194.6 300.5 196.4Q296.4 198.2 290.7 198.5Q285.1 198.8 281.2 197.4Q277.3 196 275.5 193.3Q273.7 190.7 273.5 187.3Q273.2 184 274.5 177.6L277.8 160.9Q279.3 153.4 282.3 148.9Q285.2 144.5 290.2 141.9Q295.3 139.4 301.3 139.1Q308.7 138.7 312.9 141.3Q317.1 143.8 318.1 148.3Q319.1 152.9 317.5 161.2ZM300.3 160.3 301.1 156.2Q302 151.7 301.8 150.4Q301.6 149.2 300.1 149.2Q298.3 149.3 297.7 150.4Q297 151.6 296 156.4L295.2 160.6ZM381.3 180.1 378.3 195.1 329.9 197.5 332.5 184.9Q360.9 148.8 366.7 140.2Q372.4 131.7 373.3 127Q374 123.4 373.2 121.7Q372.3 120 369.8 120.1Q367.3 120.2 365.7 122.3Q364.1 124.3 362.9 130.1L361.2 138.5L341.5 139.5L342.2 136.2Q343.7 128.9 345.3 124.5Q346.9 120.2 350.7 116Q354.5 111.7 359.7 109.3Q364.9 107 371.6 106.6Q384.7 106 390.1 112.1Q395.6 118.3 393.6 128.2Q392.1 135.8 386.6 144.4Q381.1 153 357.2 181.3ZM437.1 177.3 434.1 192.3 385.8 194.7 388.3 182.2Q416.8 146 422.5 137.4Q428.3 128.9 429.2 124.2Q429.9 120.6 429 118.9Q428.2 117.2 425.7 117.3Q423.2 117.5 421.6 119.5Q419.9 121.5 418.8 127.3L417.1 135.7L397.4 136.7L398.1 133.5Q399.5 126.1 401.2 121.8Q402.8 117.4 406.6 113.2Q410.4 108.9 415.6 106.5Q420.8 104.2 427.5 103.8Q440.6 103.2 446 109.3Q451.4 115.5 449.4 125.4Q447.9 133 442.5 141.6Q437 150.2 413.1 178.5Z"/></g><g transform="translate(0 20)"><path fill="#ffe23c" d="M113.6 137 131.8 136.1Q140.4 135.7 144.6 136.8Q148.7 137.9 150.6 141.9Q152.5 145.8 150.7 154.9Q149.5 161 147.1 163.6Q144.7 166.1 138.8 167.7Q144.8 168.8 146.4 172Q148 175.2 146.6 182L145.3 188.5Q143.9 195.6 141.6 199.1Q139.3 202.6 135.5 204Q131.7 205.4 120.7 206L99.6 207ZM129.4 148.1 126.3 163.6Q127.5 163.5 128.2 163.5Q130.8 163.4 131.8 162Q132.8 160.7 134.1 154.4Q134.7 151.2 134.4 149.9Q134 148.6 133.1 148.3Q132.2 148 129.4 148.1ZM124.1 174.5 120.2 194.1Q124.1 193.8 125.4 192.7Q126.7 191.5 127.5 187.3L128.8 180.8Q129.7 176.3 128.9 175.4Q128.2 174.5 124.1 174.5ZM170.7 168.7 154.3 169.5 155 165.6Q156.4 159 158.6 155.3Q160.9 151.6 166.1 148.6Q171.2 145.6 178.6 145.2Q187.5 144.8 191.4 147.7Q195.2 150.6 195.2 155.1Q195.2 159.6 192.4 173.9L186.6 202.7L169.6 203.5L170.7 198.4Q168.4 201.6 165.6 203.2Q162.8 204.9 159.3 205.1Q154.7 205.3 151.4 202.9Q148.1 200.5 149.8 191.8L150.7 187.1Q152 180.7 154.5 178.2Q157 175.8 165.7 172.3Q175 168.5 175.8 167.3Q176.6 166.1 177.4 162.5Q178.3 158 177.9 156.7Q177.5 155.4 175.9 155.4Q174.1 155.5 173.5 156.7Q172.8 157.9 171.9 162.7ZM174.6 176.3Q169.8 179.5 168.7 181.6Q167.6 183.8 166.9 187.6Q166 192.1 166.3 193.4Q166.6 194.6 168.3 194.6Q170 194.5 170.7 193.4Q171.4 192.4 172.3 188.1ZM224.1 136.4 222.3 145.5 227 145.2 225.1 154.3 220.4 154.5 214.3 185.2Q213.2 190.9 213.6 191.5Q214.1 192.1 218.4 191.9L216.5 201.2L209.5 201.5Q203.5 201.8 201 201.5Q198.6 201.1 197 199.4Q195.4 197.7 195.4 195.4Q195.4 193.1 197.1 184.6L202.9 155.4L199.2 155.6L201 146.5L204.7 146.3L206.5 137.3ZM251 135.1 249.2 144.1 253.9 143.9 252.1 153 247.4 153.2 241.3 183.9Q240.1 189.5 240.6 190.2Q241.1 190.8 245.3 190.6L243.5 199.8L236.4 200.2Q230.5 200.5 228 200.1Q225.6 199.7 224 198Q222.4 196.3 222.4 194.1Q222.4 191.8 224.1 183.2L229.9 154.1L226.1 154.3L228 145.2L231.7 145L233.5 135.9ZM278.6 128.8 264.6 198.8 246.6 199.7 260.6 129.7ZM315.9 168.8 293.3 169.9 290.8 182.3Q290.1 186.2 290.4 187.3Q290.7 188.4 292.3 188.4Q294.3 188.3 295.3 186.7Q296.3 185.2 297.1 180.9L298.6 173.4L315.2 172.5L314.4 176.8Q313.3 182.1 312 185Q310.8 187.9 307.7 191.2Q304.6 194.6 300.5 196.4Q296.4 198.2 290.7 198.5Q285.1 198.8 281.2 197.4Q277.3 196 275.5 193.3Q273.7 190.7 273.5 187.3Q273.2 184 274.5 177.6L277.8 160.9Q279.3 153.4 282.3 148.9Q285.2 144.5 290.2 141.9Q295.3 139.4 301.3 139.1Q308.7 138.7 312.9 141.3Q317.1 143.8 318.1 148.3Q319.1 152.9 317.5 161.2ZM300.3 160.3 301.1 156.2Q302 151.7 301.8 150.4Q301.6 149.2 300.1 149.2Q298.3 149.3 297.7 150.4Q297 151.6 296 156.4L295.2 160.6Z"/><path fill="#fff" d="M381.3 180.1 378.3 195.1 329.9 197.5 332.5 184.9Q360.9 148.8 366.7 140.2Q372.4 131.7 373.3 127Q374 123.4 373.2 121.7Q372.3 120 369.8 120.1Q367.3 120.2 365.7 122.3Q364.1 124.3 362.9 130.1L361.2 138.5L341.5 139.5L342.2 136.2Q343.7 128.9 345.3 124.5Q346.9 120.2 350.7 116Q354.5 111.7 359.7 109.3Q364.9 107 371.6 106.6Q384.7 106 390.1 112.1Q395.6 118.3 393.6 128.2Q392.1 135.8 386.6 144.4Q381.1 153 357.2 181.3ZM437.1 177.3 434.1 192.3 385.8 194.7 388.3 182.2Q416.8 146 422.5 137.4Q428.3 128.9 429.2 124.2Q429.9 120.6 429 118.9Q428.2 117.2 425.7 117.3Q423.2 117.5 421.6 119.5Q419.9 121.5 418.8 127.3L417.1 135.7L397.4 136.7L398.1 133.5Q399.5 126.1 401.2 121.8Q402.8 117.4 406.6 113.2Q410.4 108.9 415.6 106.5Q420.8 104.2 427.5 103.8Q440.6 103.2 446 109.3Q451.4 115.5 449.4 125.4Q447.9 133 442.5 141.6Q437 150.2 413.1 178.5Z"/></g>
+<g transform="rotate(-2.4 390 60)"><path fill="#fff" d="M-30-14H796L776 58 796 126H-30L-10 58z"/><path fill="#141a5c" d="M-14-5H781L764 58 781 117H-14L5 58z"/><g stroke="#0a0c30" stroke-width="11" fill="#0a0c30"><path d="M84.8 24.6 73.6 80.7Q71.7 90.3 70.3 94.2Q68.9 98.1 65 102.3Q61.1 106.5 55.7 108.9Q50.3 111.2 43.5 111.6Q36 111.9 30.7 109.7Q25.4 107.5 23.4 103.7Q21.3 99.8 21.7 95.4Q22.1 91 24.9 76.8L34.8 27.1L56.7 26L44.1 89Q43 94.5 43.3 96Q43.6 97.5 45.4 97.4Q47.5 97.3 48.4 95.6Q49.3 93.9 50.6 87.6L63 25.7ZM114.2 23.1 97.4 107.1 75.8 108.2 92.6 24.2ZM142.7 27.6 140.5 38.5 146.1 38.2 144 49.1 138.3 49.4 130.9 86.2Q129.6 93 130.1 93.7Q130.7 94.5 135.8 94.2L133.6 105.3L125.1 105.7Q118 106.1 115 105.7Q112.1 105.2 110.2 103.2Q108.3 101.1 108.3 98.4Q108.3 95.6 110.3 85.4L117.3 50.4L112.8 50.6L115 39.7L119.5 39.5L121.6 28.7ZM175.7 20.1 173.5 31 151.9 32.1 154.1 21.1ZM172.7 35.2 158.9 104.1 137.3 105.1 151.1 36.3ZM200.9 33.8 199.2 40.3Q202.5 36.3 206.2 34.2Q210 32.1 214.3 31.9Q222.7 31.5 226 39Q229.4 35 233.1 32.9Q236.8 30.8 240.8 30.6Q246.2 30.3 249.2 32.7Q252.2 35.1 252.4 38.8Q252.6 42.6 250.9 51L241.1 99.9L220.8 101L229.8 56.1Q231.5 47.3 231.4 45.2Q231.2 43.1 229 43.2Q226.8 43.3 225.7 45.4Q224.7 47.6 222.9 56.4L213.9 101.3L193.6 102.3L202.3 58.6Q204.3 48.5 204.3 46.5Q204.2 44.5 201.9 44.6Q200.5 44.6 199.3 45.8Q198.1 46.9 197.7 48.4Q197.3 49.9 196.3 54.9L186.8 102.7L166.4 103.7L180.2 34.8ZM275.5 56.5 255.9 57.4 256.8 52.8Q258.4 44.8 261.1 40.4Q263.8 36 270 32.4Q276.2 28.8 285.1 28.4Q295.7 27.8 300.4 31.3Q305 34.8 305 40.2Q305 45.6 301.6 62.7L294.7 97.3L274.3 98.3L275.5 92.2Q272.9 95.9 269.5 97.9Q266.1 99.9 261.9 100.1Q256.4 100.4 252.4 97.6Q248.4 94.7 250.5 84.3L251.6 78.6Q253.2 70.9 256.2 68Q259.2 65 269.6 60.8Q280.7 56.3 281.7 54.8Q282.7 53.4 283.6 49.1Q284.7 43.7 284.2 42.1Q283.7 40.5 281.8 40.6Q279.7 40.7 278.9 42.1Q278.1 43.5 277 49.3ZM280.3 65.6Q274.5 69.5 273.2 72Q271.9 74.6 271 79.2Q269.9 84.6 270.3 86.1Q270.7 87.6 272.8 87.5Q274.7 87.4 275.6 86.2Q276.4 84.9 277.4 79.7ZM339.6 17.8 337.4 28.6 343.1 28.3 340.9 39.2 335.3 39.5 327.9 76.3Q326.5 83.1 327.1 83.9Q327.6 84.6 332.8 84.4L330.5 95.5L322.1 95.9Q314.9 96.3 312 95.8Q309 95.4 307.1 93.3Q305.2 91.3 305.2 88.5Q305.2 85.8 307.3 75.5L314.3 40.6L309.7 40.8L311.9 29.9L316.4 29.7L318.6 18.8ZM388.4 59.7 361.3 61.1 358.3 76Q357.3 80.6 357.8 81.9Q358.2 83.3 360.1 83.2Q362.5 83 363.6 81.2Q364.8 79.4 365.8 74.2L367.6 65.2L387.5 64.2L386.5 69.3Q385.2 75.6 383.7 79.1Q382.2 82.6 378.5 86.6Q374.8 90.6 369.8 92.8Q364.9 95 358.1 95.3Q351.4 95.7 346.7 94Q342 92.3 339.9 89.1Q337.7 85.9 337.4 82Q337.1 78 338.7 70.3L342.7 50.2Q344.5 41.2 348 35.9Q351.4 30.5 357.5 27.5Q363.7 24.4 370.9 24.1Q379.7 23.6 384.8 26.7Q389.8 29.7 391 35.2Q392.2 40.6 390.2 50.6ZM369.6 49.6 370.6 44.5Q371.7 39.2 371.4 37.6Q371.2 36.1 369.4 36.2Q367.2 36.3 366.5 37.7Q365.7 39 364.5 44.8L363.5 49.9ZM456.7 6 445.4 62.1Q443.5 71.7 442.1 75.6Q440.7 79.5 436.9 83.7Q433 87.9 427.6 90.3Q422.1 92.6 415.3 93Q407.8 93.4 402.6 91.2Q397.3 89 395.2 85.1Q393.2 81.2 393.6 76.8Q393.9 72.4 396.8 58.2L406.7 8.5L428.6 7.4L416 70.4Q414.9 75.9 415.1 77.4Q415.4 78.9 417.3 78.8Q419.3 78.7 420.3 77Q421.2 75.3 422.5 69L434.8 7.1ZM486.1 4.5 469.3 88.5 447.7 89.6 464.5 5.6ZM514.5 9 512.4 19.9 518 19.6 515.8 30.5 510.2 30.8 502.8 67.6Q501.5 74.4 502 75.1Q502.5 75.9 507.7 75.6L505.5 86.7L497 87.1Q489.8 87.5 486.9 87.1Q484 86.6 482.1 84.6Q480.1 82.5 480.1 79.8Q480.1 77.1 482.2 66.8L489.2 31.8L484.7 32L486.8 21.1L491.3 20.9L493.5 10.1ZM547.6 1.5 545.4 12.4 523.8 13.5 526 2.5ZM544.5 16.6 530.8 85.5 509.2 86.5 523 17.7ZM572.8 15.2 571.1 21.8Q574.3 17.7 578.1 15.6Q581.8 13.5 586.1 13.3Q594.6 12.9 597.8 20.4Q601.2 16.4 605 14.3Q608.7 12.2 612.7 12Q618.1 11.7 621 14.1Q624 16.5 624.3 20.3Q624.5 24 622.8 32.4L613 81.3L592.7 82.4L601.7 37.5Q603.4 28.7 603.2 26.6Q603.1 24.5 600.9 24.6Q598.7 24.7 597.6 26.9Q596.5 29 594.8 37.8L585.8 82.7L565.4 83.7L574.2 40Q576.2 29.9 576.1 27.9Q576 25.9 573.8 26Q572.4 26.1 571.2 27.2Q570 28.3 569.6 29.8Q569.2 31.4 568.2 36.3L558.6 84.1L538.3 85.1L552.1 16.2ZM647.4 37.9 627.7 38.9 628.7 34.2Q630.2 26.2 633 21.8Q635.7 17.4 641.9 13.8Q648.1 10.2 657 9.8Q667.6 9.2 672.2 12.7Q676.9 16.2 676.9 21.6Q676.9 27 673.5 44.1L666.6 78.7L646.2 79.7L647.4 73.6Q644.7 77.3 641.3 79.3Q637.9 81.3 633.7 81.5Q628.2 81.8 624.3 79Q620.3 76.1 622.4 65.7L623.5 60Q625 52.3 628 49.4Q631 46.4 641.4 42.2Q652.6 37.7 653.6 36.2Q654.6 34.8 655.4 30.5Q656.5 25.1 656 23.5Q655.6 21.9 653.7 22Q651.6 22.1 650.8 23.5Q650 24.9 648.8 30.7ZM652.1 47Q646.4 50.9 645.1 53.4Q643.8 56 642.8 60.6Q641.8 66 642.2 67.5Q642.5 69 644.6 68.9Q646.6 68.8 647.4 67.6Q648.3 66.3 649.3 61.1ZM711.5 -0.8 709.3 10 715 9.7 712.8 20.6 707.1 20.9 699.8 57.7Q698.4 64.5 698.9 65.3Q699.5 66 704.6 65.8L702.4 76.9L694 77.3Q686.8 77.7 683.9 77.2Q680.9 76.8 679 74.7Q677.1 72.7 677.1 70Q677.1 67.2 679.1 56.9L686.1 22L681.6 22.2L683.8 11.3L688.3 11.1L690.5 0.2ZM760.3 41.1 733.1 42.5 730.1 57.4Q729.2 62 729.6 63.3Q730 64.7 731.9 64.6Q734.3 64.4 735.5 62.6Q736.7 60.8 737.7 55.6L739.5 46.6L759.4 45.6L758.4 50.7Q757.1 57 755.6 60.5Q754.1 64 750.4 68Q746.6 72 741.7 74.2Q736.8 76.4 729.9 76.7Q723.3 77.1 718.6 75.4Q713.9 73.7 711.7 70.5Q709.6 67.3 709.3 63.4Q709 59.4 710.5 51.7L714.5 31.6Q716.3 22.6 719.8 17.3Q723.3 11.9 729.4 8.9Q735.5 5.8 742.7 5.5Q751.6 5 756.6 8.1Q761.7 11.1 762.9 16.6Q764.1 22 762.1 32ZM741.5 31 742.5 25.9Q743.6 20.6 743.3 19.1Q743 17.5 741.3 17.6Q739.1 17.7 738.3 19.1Q737.5 20.4 736.4 26.2L735.4 31.3Z"/></g><path fill="url(#l1)" d="M84.8 24.6 73.6 80.7Q71.7 90.3 70.3 94.2Q68.9 98.1 65 102.3Q61.1 106.5 55.7 108.9Q50.3 111.2 43.5 111.6Q36 111.9 30.7 109.7Q25.4 107.5 23.4 103.7Q21.3 99.8 21.7 95.4Q22.1 91 24.9 76.8L34.8 27.1L56.7 26L44.1 89Q43 94.5 43.3 96Q43.6 97.5 45.4 97.4Q47.5 97.3 48.4 95.6Q49.3 93.9 50.6 87.6L63 25.7ZM114.2 23.1 97.4 107.1 75.8 108.2 92.6 24.2ZM142.7 27.6 140.5 38.5 146.1 38.2 144 49.1 138.3 49.4 130.9 86.2Q129.6 93 130.1 93.7Q130.7 94.5 135.8 94.2L133.6 105.3L125.1 105.7Q118 106.1 115 105.7Q112.1 105.2 110.2 103.2Q108.3 101.1 108.3 98.4Q108.3 95.6 110.3 85.4L117.3 50.4L112.8 50.6L115 39.7L119.5 39.5L121.6 28.7ZM175.7 20.1 173.5 31 151.9 32.1 154.1 21.1ZM172.7 35.2 158.9 104.1 137.3 105.1 151.1 36.3ZM200.9 33.8 199.2 40.3Q202.5 36.3 206.2 34.2Q210 32.1 214.3 31.9Q222.7 31.5 226 39Q229.4 35 233.1 32.9Q236.8 30.8 240.8 30.6Q246.2 30.3 249.2 32.7Q252.2 35.1 252.4 38.8Q252.6 42.6 250.9 51L241.1 99.9L220.8 101L229.8 56.1Q231.5 47.3 231.4 45.2Q231.2 43.1 229 43.2Q226.8 43.3 225.7 45.4Q224.7 47.6 222.9 56.4L213.9 101.3L193.6 102.3L202.3 58.6Q204.3 48.5 204.3 46.5Q204.2 44.5 201.9 44.6Q200.5 44.6 199.3 45.8Q198.1 46.9 197.7 48.4Q197.3 49.9 196.3 54.9L186.8 102.7L166.4 103.7L180.2 34.8ZM275.5 56.5 255.9 57.4 256.8 52.8Q258.4 44.8 261.1 40.4Q263.8 36 270 32.4Q276.2 28.8 285.1 28.4Q295.7 27.8 300.4 31.3Q305 34.8 305 40.2Q305 45.6 301.6 62.7L294.7 97.3L274.3 98.3L275.5 92.2Q272.9 95.9 269.5 97.9Q266.1 99.9 261.9 100.1Q256.4 100.4 252.4 97.6Q248.4 94.7 250.5 84.3L251.6 78.6Q253.2 70.9 256.2 68Q259.2 65 269.6 60.8Q280.7 56.3 281.7 54.8Q282.7 53.4 283.6 49.1Q284.7 43.7 284.2 42.1Q283.7 40.5 281.8 40.6Q279.7 40.7 278.9 42.1Q278.1 43.5 277 49.3ZM280.3 65.6Q274.5 69.5 273.2 72Q271.9 74.6 271 79.2Q269.9 84.6 270.3 86.1Q270.7 87.6 272.8 87.5Q274.7 87.4 275.6 86.2Q276.4 84.9 277.4 79.7ZM339.6 17.8 337.4 28.6 343.1 28.3 340.9 39.2 335.3 39.5 327.9 76.3Q326.5 83.1 327.1 83.9Q327.6 84.6 332.8 84.4L330.5 95.5L322.1 95.9Q314.9 96.3 312 95.8Q309 95.4 307.1 93.3Q305.2 91.3 305.2 88.5Q305.2 85.8 307.3 75.5L314.3 40.6L309.7 40.8L311.9 29.9L316.4 29.7L318.6 18.8ZM388.4 59.7 361.3 61.1 358.3 76Q357.3 80.6 357.8 81.9Q358.2 83.3 360.1 83.2Q362.5 83 363.6 81.2Q364.8 79.4 365.8 74.2L367.6 65.2L387.5 64.2L386.5 69.3Q385.2 75.6 383.7 79.1Q382.2 82.6 378.5 86.6Q374.8 90.6 369.8 92.8Q364.9 95 358.1 95.3Q351.4 95.7 346.7 94Q342 92.3 339.9 89.1Q337.7 85.9 337.4 82Q337.1 78 338.7 70.3L342.7 50.2Q344.5 41.2 348 35.9Q351.4 30.5 357.5 27.5Q363.7 24.4 370.9 24.1Q379.7 23.6 384.8 26.7Q389.8 29.7 391 35.2Q392.2 40.6 390.2 50.6ZM369.6 49.6 370.6 44.5Q371.7 39.2 371.4 37.6Q371.2 36.1 369.4 36.2Q367.2 36.3 366.5 37.7Q365.7 39 364.5 44.8L363.5 49.9Z"/><path fill="url(#l2)" d="M456.7 6 445.4 62.1Q443.5 71.7 442.1 75.6Q440.7 79.5 436.9 83.7Q433 87.9 427.6 90.3Q422.1 92.6 415.3 93Q407.8 93.4 402.6 91.2Q397.3 89 395.2 85.1Q393.2 81.2 393.6 76.8Q393.9 72.4 396.8 58.2L406.7 8.5L428.6 7.4L416 70.4Q414.9 75.9 415.1 77.4Q415.4 78.9 417.3 78.8Q419.3 78.7 420.3 77Q421.2 75.3 422.5 69L434.8 7.1ZM486.1 4.5 469.3 88.5 447.7 89.6 464.5 5.6ZM514.5 9 512.4 19.9 518 19.6 515.8 30.5 510.2 30.8 502.8 67.6Q501.5 74.4 502 75.1Q502.5 75.9 507.7 75.6L505.5 86.7L497 87.1Q489.8 87.5 486.9 87.1Q484 86.6 482.1 84.6Q480.1 82.5 480.1 79.8Q480.1 77.1 482.2 66.8L489.2 31.8L484.7 32L486.8 21.1L491.3 20.9L493.5 10.1ZM547.6 1.5 545.4 12.4 523.8 13.5 526 2.5ZM544.5 16.6 530.8 85.5 509.2 86.5 523 17.7ZM572.8 15.2 571.1 21.8Q574.3 17.7 578.1 15.6Q581.8 13.5 586.1 13.3Q594.6 12.9 597.8 20.4Q601.2 16.4 605 14.3Q608.7 12.2 612.7 12Q618.1 11.7 621 14.1Q624 16.5 624.3 20.3Q624.5 24 622.8 32.4L613 81.3L592.7 82.4L601.7 37.5Q603.4 28.7 603.2 26.6Q603.1 24.5 600.9 24.6Q598.7 24.7 597.6 26.9Q596.5 29 594.8 37.8L585.8 82.7L565.4 83.7L574.2 40Q576.2 29.9 576.1 27.9Q576 25.9 573.8 26Q572.4 26.1 571.2 27.2Q570 28.3 569.6 29.8Q569.2 31.4 568.2 36.3L558.6 84.1L538.3 85.1L552.1 16.2ZM647.4 37.9 627.7 38.9 628.7 34.2Q630.2 26.2 633 21.8Q635.7 17.4 641.9 13.8Q648.1 10.2 657 9.8Q667.6 9.2 672.2 12.7Q676.9 16.2 676.9 21.6Q676.9 27 673.5 44.1L666.6 78.7L646.2 79.7L647.4 73.6Q644.7 77.3 641.3 79.3Q637.9 81.3 633.7 81.5Q628.2 81.8 624.3 79Q620.3 76.1 622.4 65.7L623.5 60Q625 52.3 628 49.4Q631 46.4 641.4 42.2Q652.6 37.7 653.6 36.2Q654.6 34.8 655.4 30.5Q656.5 25.1 656 23.5Q655.6 21.9 653.7 22Q651.6 22.1 650.8 23.5Q650 24.9 648.8 30.7ZM652.1 47Q646.4 50.9 645.1 53.4Q643.8 56 642.8 60.6Q641.8 66 642.2 67.5Q642.5 69 644.6 68.9Q646.6 68.8 647.4 67.6Q648.3 66.3 649.3 61.1ZM711.5 -0.8 709.3 10 715 9.7 712.8 20.6 707.1 20.9 699.8 57.7Q698.4 64.5 698.9 65.3Q699.5 66 704.6 65.8L702.4 76.9L694 77.3Q686.8 77.7 683.9 77.2Q680.9 76.8 679 74.7Q677.1 72.7 677.1 70Q677.1 67.2 679.1 56.9L686.1 22L681.6 22.2L683.8 11.3L688.3 11.1L690.5 0.2ZM760.3 41.1 733.1 42.5 730.1 57.4Q729.2 62 729.6 63.3Q730 64.7 731.9 64.6Q734.3 64.4 735.5 62.6Q736.7 60.8 737.7 55.6L739.5 46.6L759.4 45.6L758.4 50.7Q757.1 57 755.6 60.5Q754.1 64 750.4 68Q746.6 72 741.7 74.2Q736.8 76.4 729.9 76.7Q723.3 77.1 718.6 75.4Q713.9 73.7 711.7 70.5Q709.6 67.3 709.3 63.4Q709 59.4 710.5 51.7L714.5 31.6Q716.3 22.6 719.8 17.3Q723.3 11.9 729.4 8.9Q735.5 5.8 742.7 5.5Q751.6 5 756.6 8.1Q761.7 11.1 762.9 16.6Q764.1 22 762.1 32ZM741.5 31 742.5 25.9Q743.6 20.6 743.3 19.1Q743 17.5 741.3 17.6Q739.1 17.7 738.3 19.1Q737.5 20.4 736.4 26.2L735.4 31.3Z"/></g></g></svg></h1>
+<div class="vues">
+<nav class="vue" id="v-menu"><ul class="menu">
+<li><button data-va="jouer" data-dit="Patch your disc in your browser"><svg><use href="#b4"/></svg><span>PLAY</span></button></li>
+<li><button data-va="neuf" data-dit="Seven balls, seven new things"><svg><use href="#b4"/></svg><span>WHAT’S NEW</span></button></li>
+<li><button data-va="touches" data-dit="What changed on the pad"><svg><use href="#b4"/></svg><span>CONTROLS</span></button></li>
+<li><button data-va="aide" data-dit="Which disc, which saves"><svg><use href="#b4"/></svg><span>HELP</span></button></li></ul></nav>
+<section class="vue" id="v-jouer" hidden><h2 class="t">PLAY</h2><ol class="pas"><li><svg><use href="#b1"/></svg><span>Take <b>your own</b> disc, US or French, as a <b>.bin</b> or a <b>.chd</b>.</span></li><li><svg><use href="#b2"/></svg><span>Drop it in the slot. Nothing is uploaded: it all happens on your device.</span></li><li><svg><use href="#b3"/></svg><span>Save the patched game and start it in your emulator.</span></li></ol>
+<div class="fente" id="zone" data-etat="pret"><h3>YOUR DISC</h3><div aria-live="polite">
+<div class="quand pret"><p class="gros">Drop it here</p><button class="b fort" id="choisir">Choose the file</button></div>
+<div class="quand marche"><p class="gros">Charging up…</p><div class="ki" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="jauge"></i></div><p id="etape"></p></div>
+<div class="quand fini"><p class="gros">It’s ready!</p><div class="ligne"><a class="b fort" id="lien">Save the game</a><a class="b" id="cue">Save the .cue</a></div><p id="note"></p><button class="b" data-retour>Another disc</button></div>
+<div class="quand rate"><p class="gros" id="titre"></p><p id="aide"></p><button class="b fort" data-retour>Try again</button></div>
+</div></div><p class="petit">A free fan patch, not affiliated with Bandai or Toei. No game file is provided here.</p><input type="file" id="fichier" class="vh" tabindex="-1" aria-label="Disc file"></section>
+<section class="vue" id="v-neuf" hidden><div class="fiche"><img id="photo" alt=""><div><h2 class="t" id="f-titre"></h2><p id="f-texte"></p></div></div><div class="sept" role="tablist" aria-label="The seven new things"></div></section>
+<section class="vue" id="v-touches" hidden><h2 class="t">CONTROLS</h2><table>
+<tr><td>Forward or back, twice</td><td>Dash or quick retreat</td></tr>
+<tr><td>Hold <kbd>L2</kbd> or <kbd>R2</kbd></td><td>Charge ki</td></tr>
+<tr><td><kbd class="o">○</kbd>, or hold <kbd class="o">○</kbd></td><td>One ball, or a burst of three</td></tr>
+<tr><td>Forward + <kbd class="o">○</kbd></td><td>Ki wave</td></tr>
+<tr><td>Back + <kbd class="o">○</kbd></td><td>Energy shield</td></tr>
+<tr><td><kbd>L1</kbd></td><td>Dodge</td></tr>
+<tr><td><kbd>R1</kbd> + <kbd class="x">✕</kbd> or <kbd class="o">○</kbd></td><td>Special attack; after two hits, a combo</td></tr>
+<tr><td><kbd>R1</kbd> + <kbd class="c">□</kbd></td><td>Super, when the ki bar is full</td></tr>
+<tr><td><kbd>Start</kbd></td><td>Pause and move list; skips a scene</td></tr></table></section>
+<section class="vue" id="v-aide" hidden><h2 class="t">HELP</h2><div class="faq">
+<div><button aria-expanded="true">Which disc do I need?</button><p>The original US disc (SLUS-01550) to play in English, or the French one (SLES-00291) to play in French. The page tells them apart by itself, and your file is never changed.</p></div>
+<div><button aria-expanded="false">What do I get?</button><p>The same format as yours: a .chd for a .chd, a .bin with its .cue for a .bin.</p></div>
+<div><button aria-expanded="false">Where is my game saved?</button><p>On the memory card in slot 1, in a block of its own. Story, options and names come back by themselves at start-up.</p></div>
+<div><button aria-expanded="false">How do I get all 27 fighters?</button><p>Finish Story mode, or switch from 22 to 27 in Options, Game.</p></div>
+<div><button aria-expanded="false">What about my old save states?</button><p>The emulator’s save states hold the old game: start again from a real boot.</p></div></div></section>
+</div>
+<footer class="bas"><p id="dit"></p><button class="b" id="retour" hidden><kbd class="r">△</kbd>Back</button><a class="b" id="code" href="https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22">GitHub</a></footer>
+</main>
+<script src="../chd.js"></script><script src="../patcher.js"></script>
+<script>{
+const $=i=>document.getElementById(i),corps=document.body,zone=$('zone'),boule=$('boule'),film=$('film'),grand=$('grand');
+// le menu, comme celui du jeu : fleches, croix, triangle
+const lignes=[...document.querySelectorAll('.menu button')],DIT={jouer:'Version 2.0, US or French disc',neuf:'Click a ball',touches:'Normal moves have not changed',aide:'Click a question'};let ligne=0;
+const choisit=(i,f)=>{ligne=(i+lignes.length)%lignes.length;lignes.forEach((b,k)=>b.setAttribute('aria-current',k===ligne));if(corps.dataset.vue==='menu')$('dit').textContent=lignes[ligne].dataset.dit;if(f)lignes[ligne].focus()};
+const va=v=>{corps.dataset.vue=v;for(const s of document.querySelectorAll('.vue'))s.hidden=s.id!=='v-'+v;const m=v==='menu';$('retour').hidden=m;$('code').hidden=!m;$('dit').textContent=m?lignes[ligne].dataset.dit:DIT[v];if(v!=='menu'){choisit(lignes.findIndex(b=>b.dataset.va===v));if(!boule.classList.contains('plein')&&innerWidth<innerHeight)film.pause()}place()};
+lignes.forEach((b,i)=>{b.onmouseenter=()=>choisit(i);b.onfocus=()=>choisit(i);b.onclick=()=>{va(b.dataset.va);$('retour').focus({preventScroll:true})}});
+const menu=()=>{va('menu');lignes[ligne].focus({preventScroll:true})};$('retour').onclick=menu;
+// les sept boules
+const F=[["Smooth at last", "60 frames per second, poses that blend into each other, moves that answer."], ["Real beams", "Kamehameha, Final Flash, Makankosappo: every attack has its own shape and color back."], ["Combos and supers", "Two hits, then R1: it links. Full ki bar, R1 and square: your super. Every move is listed in the pause menu."], ["A Story mode", "22 chapters along Shenron’s back, 358 subtitled Japanese lines, and a real ending."], ["Your fight", "27 animated fighters, two colors each, and you pick the arena."], ["The tournament", "Up to eight players, each with a name. Select switches sides, and pads with them."], ["And all the rest", "Build Up rebuilt, 22 or 27 fighters, a music player, a memory card manager, auto save."]],sept=document.querySelector('.sept'),img=$('photo');let fiche=0;
+sept.innerHTML=F.map((f,i)=>`<button role="tab" aria-label="${f[0]}"><svg><use href="#b${i+1}"/></svg></button>`).join('');
+const montre=i=>{fiche=(i+7)%7;const f=F[fiche];img.src=`../img/${fiche>1?'en/':''}${fiche+1}.webp`;img.alt=f[0];$('f-titre').textContent=f[0].toUpperCase();$('f-texte').textContent=f[1];[...sept.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===fiche);if(k===fiche)b.classList.add('vue_')});if([...sept.children].every(b=>b.classList.contains('vue_')))$('dit').textContent='You have all seven balls!'};
+sept.onclick=e=>{const b=e.target.closest('button');if(b)montre([...sept.children].indexOf(b))};img.onclick=()=>montre(fiche+1);
+document.querySelector('.menu [data-va=neuf]').addEventListener('click',()=>montre(fiche));
+document.querySelector('.faq').onclick=e=>{const b=e.target.closest('button');if(b)for(const x of document.querySelectorAll('.faq button'))x.setAttribute('aria-expanded',x===b?x.getAttribute('aria-expanded')!=='true':false)};
+// la video : dans la boule de Baba, ou en grand
+const place=()=>{const r=$('verre').getBoundingClientRect(),s=$('baba'),f=parseFloat(getComputedStyle(s).translate.split(' ')[1])||0;Object.assign(boule.style,{left:r.left+'px',top:r.top-f+'px',width:r.width+'px',height:r.height+'px'});grand.style.left=r.left+r.width/2+'px';grand.style.top=r.top-f+r.height*.83+'px'};
+const regle=()=>{const m=boule.classList.contains('muet');film.controls=boule.classList.contains('plein')&&!m&&!film.paused;grand.textContent=m?'Sound on!':'Full screen';$('lire').setAttribute('aria-label',m?'Turn the sound on':'Play the trailer')};
+const plein=o=>{boule.classList.toggle('plein',o);regle();if(!o&&document.fullscreenElement)document.exitFullscreen()};
+const muet=o=>{film.muted=o;boule.classList.toggle('muet',o);regle()};
+const son=()=>{muet(false);if(film.currentTime<30)film.currentTime=0;joue()};
+const joue=()=>film.play().catch(()=>{});
+film.onplay=()=>{boule.classList.add('joue');$('passer').textContent='Close';regle();try{localStorage.uub22='vu'}catch(e){}};film.onpause=()=>boule.classList.remove('joue');film.onended=()=>{muet(false);plein(false);film.load()};
+film.onvolumechange=()=>{if(!film.muted&&boule.classList.contains('muet'))muet(false)};
+$('lire').onclick=()=>boule.classList.contains('muet')?son():film.paused?joue():film.pause();$('monte').onclick=son;
+$('passer').onclick=()=>{const v=film.paused;plein(false);if(v)film.pause();try{localStorage.uub22='vu'}catch(e){}};
+grand.onclick=()=>{if(boule.classList.contains('muet'))return son();plein(true);boule.requestFullscreen?.().catch(()=>{});joue()};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)plein(false)};
+// a l'arrivee : elle part toute seule, en grand la premiere fois, dans la boule ensuite
+let deja=false;try{deja=localStorage.uub22==='vu'}catch(e){}
+if(!location.hash){if(!deja)plein(true);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)film.play().catch(e=>{if(e.name!=='NotAllowedError')return;muet(true);return film.play().then(()=>$('monte').focus({preventScroll:true}))}).catch(()=>muet(false))}
+new ResizeObserver(place).observe(corps);addEventListener('load',()=>{place();setTimeout(()=>boule.classList.remove('fixe'),60)});
+addEventListener('keydown',e=>{if(boule.classList.contains('plein')){if(e.key==='Escape')$('passer').click();return}const v=corps.dataset.vue,k=e.key;
+ if(k==='Escape'||k==='Backspace'){if(v!=='menu'){menu();e.preventDefault()}}
+ else if(v==='menu'&&(k==='ArrowDown'||k==='ArrowUp')){choisit(ligne+(k==='ArrowDown'?1:-1),1);e.preventDefault()}
+ else if(v==='neuf'&&(k==='ArrowRight'||k==='ArrowLeft')){montre(fiche+(k==='ArrowRight'?1:-1));e.preventDefault()}});
+if(/^fr/i.test(navigator.language||''))$('langue').classList.add('fort')
+choisit(0);if(location.hash&&$('v-'+location.hash.slice(1)))va(location.hash.slice(1));if(corps.dataset.vue==='neuf')montre(0);
+// le patch
+const NOMS={fr:'Dragon Ball Z - UltimateUltimate Battle 22 (France)',en:'Dragon Ball Z - UltimateUltimate Battle 22 (USA)'},AUTRE={fr:'en',en:'fr'}[document.documentElement.lang];let urls=[];
+const etat=e=>{zone.dataset.etat=e};
+const avance=(a,m)=>{$('jauge').style.width=a*100+'%';$('jauge').parentNode.setAttribute('aria-valuenow',Math.round(a*100));$('etape').textContent=m};
+const lien=(id,b,nom)=>{const u=URL.createObjectURL(b);urls.push(u);$(id).href=u;$(id).download=nom};
+async function traite(f){if(!f||zone.dataset.etat==='marche')return;va('jouer');urls.forEach(u=>URL.revokeObjectURL(u));urls=[];etat('marche');avance(.03,'Reading the disc');
+ try{const src={nom:f.name,taille:f.size,lit:async(p,n)=>new Uint8Array(await f.slice(p,p+n).arrayBuffer())};let vu=0;
+  const r=await Patcher.applique(src,(a,m)=>{const t=performance.now();if(t-vu>50||a===1){vu=t;avance(a,m)}});
+  const NOM=NOMS[r.langue];lien('lien',new Blob(r.morceaux.map(m=>m instanceof Uint8Array?m:f.slice(m.de,m.a)),{type:'application/octet-stream'}),NOM+'.'+r.genre);
+  $('lien').textContent='Save the .'+r.genre;$('cue').style.display=r.genre==='bin'?'':'none';
+  if(r.genre==='bin')lien('cue',new Blob([`FILE "${NOM}.bin" BINARY\r\n  TRACK 01 MODE2/2352\r\n    INDEX 01 00:00:00\r\n`]),NOM+'.cue');
+  $('note').textContent=r.genre==='bin'?'Keep both files in the same folder.':'It starts as it is.';if(r.langue===AUTRE)$('note').textContent+=' Yours is the French disc: the game is in French.';etat('fini')
+ }catch(e){$('titre').textContent=e.connu?e.message:'This file could not be patched.';$('aide').textContent=e.connu?e.aide:Patcher.dit(e.message);etat('rate')}}
+$('choisir').onclick=()=>$('fichier').click();$('fichier').onchange=e=>{const f=e.target.files[0];e.target.value='';traite(f)};
+zone.onclick=e=>{if(e.target.closest('[data-retour]'))etat('pret')};
+let n=0;addEventListener('dragenter',e=>{e.preventDefault();if(++n===1){plein(false);va('jouer');zone.classList.add('survol')}});addEventListener('dragleave',()=>{if(--n<=0){n=0;zone.classList.remove('survol')}});addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();n=0;zone.classList.remove('survol');traite([...e.dataTransfer.files].sort((a,b)=>b.size-a.size)[0])});
+}</script>
+</body>
+</html>
