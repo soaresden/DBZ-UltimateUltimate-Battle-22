@@ -107,6 +107,8 @@ p{text-wrap:pretty}b{font-weight:700;color:#fff}
 .fiche{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:center}
 .fiche img{width:100%;height:auto;aspect-ratio:320/232;display:block;border:.18rem solid var(--or);background:#000}
 .fiche p{font-size:1.08rem}
+/* batocera */
+#v-batocera .fiche{margin-bottom:1rem}#v-batocera .fiche img{aspect-ratio:16/9}#v-batocera .ligne{justify-content:flex-start}
 /* touches */
 table{border-collapse:collapse;width:100%;max-width:40rem}td{padding:.4rem 0;border-top:1px solid #ffffff26;line-height:1.25;vertical-align:middle}tr:first-child td{border-top:0}td:first-child{width:44%;padding-right:.8rem;white-space:nowrap}
 kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;padding:0 .4rem;border-radius:.3rem;background:#dfe5f7;color:#141a44}
@@ -120,7 +122,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 /* telephone debout : Baba en haut, le menu dessous ; une rubrique ouverte prend toute la place */
 @media(max-aspect-ratio:1/1){
  html{font-size:clamp(11.5px,min(4vw,2.05vh),24px)}
- body{grid-template:minmax(0,1.08fr) minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"scene" "panneau"}
+ body{grid-template:minmax(0,.92fr) minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"scene" "panneau"}
  .rayons{background:radial-gradient(circle at 50% 34%,#0000 0 24%,#1a0600b8 90%),repeating-conic-gradient(from var(--a) at 50% 34%,#c9620f 0 10deg,#7e2f0b 10deg 20deg)}
  .scene{padding:0}.scene svg{inset:.6rem 1rem 1.9rem;width:calc(100% - 2rem);height:calc(100% - 2.5rem)}
  .panneau{filter:drop-shadow(0 -.6rem 1rem #0007)}
@@ -132,7 +134,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
  body:not([data-vue=menu]) .scene,body:not([data-vue=menu]) .boule:not(.plein),body:not([data-vue=menu]) .grand{visibility:hidden}
  body:not([data-vue=menu]) .panneau::before{inset:0;clip-path:none;background:#0a0c30}body:not([data-vue=menu]) .panneau::after{inset:0;clip-path:none}
  body:not([data-vue=menu]) .logo{width:min(56%,18rem);margin:max(1rem,env(safe-area-inset-top)) auto .2rem}
- .fiche{grid-template-columns:1fr;gap:.8rem}.fiche img{max-height:42vh;width:auto;max-width:100%;margin:auto}.sept{justify-content:space-between}
+ .fiche{grid-template-columns:1fr;gap:.8rem}.fiche img{max-height:42vh;width:auto;max-width:100%;margin:auto}.sept{justify-content:space-between}#v-batocera .fiche img{max-height:min(30vh,56vw)}
  .fente,.pas,table,.faq,.petit{max-width:none}
  #v-jouer:has(.fente:not([data-etat=pret])) :is(.pas,.petit){display:none}
 }
@@ -206,6 +208,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 <li><button data-va="jouer" data-dit="Patch your disc in your browser"><svg><use href="#b4"/></svg><span>PLAY</span></button></li>
 <li><button data-va="neuf" data-dit="Seven balls, seven new things"><svg><use href="#b4"/></svg><span>WHAT’S NEW</span></button></li>
 <li><button data-va="touches" data-dit="What changed on the pad"><svg><use href="#b4"/></svg><span>CONTROLS</span></button></li>
+<li><button data-va="batocera" data-dit="Border, manual and video for your console"><svg><use href="#b4"/></svg><span>BATOCERA</span></button></li>
 <li><button data-va="aide" data-dit="Which disc, which saves"><svg><use href="#b4"/></svg><span>HELP</span></button></li></ul></nav>
 <section class="vue" id="v-jouer" hidden><h2 class="t">PLAY</h2><ol class="pas"><li><svg><use href="#b1"/></svg><span>Take <b>your own</b> disc, US or French, as a <b>.bin</b> or a <b>.chd</b>.</span></li><li><svg><use href="#b2"/></svg><span>Drop it in the slot. Nothing is uploaded: it all happens on your device.</span></li><li><svg><use href="#b3"/></svg><span>Save the patched game and start it in your emulator.</span></li></ol>
 <div class="fente" id="zone" data-etat="pret"><h3>YOUR DISC</h3><div aria-live="polite">
@@ -225,6 +228,9 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 <tr><td><kbd>R1</kbd> + <kbd class="x">✕</kbd> or <kbd class="o">○</kbd></td><td>Special attack; after two hits, a combo</td></tr>
 <tr><td><kbd>R1</kbd> + <kbd class="c">□</kbd></td><td>Super, when the ki bar is full</td></tr>
 <tr><td><kbd>Start</kbd></td><td>Pause and move list; skips a scene</td></tr></table></section>
+<section class="vue" id="v-batocera" hidden><div class="fiche"><img id="cadre" src="../img/en/batocera.webp" loading="lazy" width="960" height="540" alt="A fight inside its screen border"><div><h2 class="t">BATOCERA</h2><p>The game dressed up in your collection: screen border, 36-page manual, move list, box, logo and video.</p></div></div>
+<ol class="pas"><li><svg><use href="#b1"/></svg><span>Put the patched game in <b>roms/psx</b>, without renaming it.</span></li><li><svg><use href="#b2"/></svg><span>On a Windows PC, open the zip and run <b>INSTALL.bat</b>.</span></li><li><svg><use href="#b3"/></svg><span>Update the game list. On the game, <b>Select</b> opens the manual.</span></li></ol>
+<div class="ligne"><a class="b fort" href="https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22/releases/latest/download/UltimateUltimate-Battle-22-Batocera.zip">Download the pack</a></div></section>
 <section class="vue" id="v-aide" hidden><h2 class="t">HELP</h2><div class="faq">
 <div><button aria-expanded="true">Which disc do I need?</button><p>The original US disc (SLUS-01550) to play in English, or the French one (SLES-00291) to play in French. The page tells them apart by itself, and your file is never changed.</p></div>
 <div><button aria-expanded="false">What do I get?</button><p>The same format as yours: a .chd for a .chd, a .bin with its .cue for a .bin.</p></div>
@@ -238,7 +244,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 <script>{
 const $=i=>document.getElementById(i),corps=document.body,zone=$('zone'),boule=$('boule'),film=$('film'),grand=$('grand');
 // le menu, comme celui du jeu : fleches, croix, triangle
-const lignes=[...document.querySelectorAll('.menu button')],DIT={jouer:'Version 2.0, US or French disc',neuf:'Click a ball',touches:'Normal moves have not changed',aide:'Click a question'};let ligne=0;
+const lignes=[...document.querySelectorAll('.menu button')],DIT={jouer:'Version 2.0, US or French disc',neuf:'Click a ball',touches:'Normal moves have not changed',batocera:'A free pack, 37 MB, without the game',aide:'Click a question'};let ligne=0;
 const choisit=(i,f)=>{ligne=(i+lignes.length)%lignes.length;lignes.forEach((b,k)=>b.setAttribute('aria-current',k===ligne));if(corps.dataset.vue==='menu')$('dit').textContent=lignes[ligne].dataset.dit;if(f)lignes[ligne].focus()};
 const va=v=>{corps.dataset.vue=v;for(const s of document.querySelectorAll('.vue'))s.hidden=s.id!=='v-'+v;const m=v==='menu';$('retour').hidden=m;$('code').hidden=!m;$('dit').textContent=m?lignes[ligne].dataset.dit:DIT[v];if(v!=='menu'){choisit(lignes.findIndex(b=>b.dataset.va===v));if(!boule.classList.contains('plein')&&innerWidth<innerHeight)film.pause()}place()};
 lignes.forEach((b,i)=>{b.onmouseenter=()=>choisit(i);b.onfocus=()=>choisit(i);b.onclick=()=>{va(b.dataset.va);$('retour').focus({preventScroll:true})}});

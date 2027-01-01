@@ -22,6 +22,9 @@ Ce qui change :
 - un mode Croissance refait : l'adversaire se choisit par son niveau, et il y a une vraie fin ;
 - des options dessinées, un lecteur de musiques, un gestionnaire de carte mémoire, une sauvegarde automatique.
 
+**Sur Batocera** : [le pack](https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22/releases/latest/download/UltimateUltimate-Battle-22-Batocera.zip) ajoute une bordure d'écran, une notice de 36 pages, la liste de tous les coups, la boîte, le
+logo et la vidéo, en français ou en anglais selon ton disque. Il s'installe avec `INSTALL.bat` et ne contient pas le jeu.
+
 Projet gratuit, sans lien avec Bandai ni la Toei. **Aucun fichier du jeu n'est fourni ici** : il faut avoir le disque.
 
 ## In English
@@ -34,3 +37,5 @@ a tournament with player names, a rebuilt Build Up mode, new menus and auto save
 
 Drop your own original US disc (SLUS-01550, .bin or .chd): the patched game is in English. It all happens in your
 browser, nothing is uploaded. No game file is provided here.
+
+**On Batocera**: [the pack](https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22/releases/latest/download/UltimateUltimate-Battle-22-Batocera.zip) adds a screen border, a 36-page manual, the full move list, box art, logo and video.
