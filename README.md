@@ -17,6 +17,7 @@ Ce qui change :
 - un mode Histoire de 22 chapitres, sauvegardé, avec les scènes coupées en Europe, les voix japonaises,
   des sous-titres français et le générique de fin ;
 - 22 ou 27 combattants, choisis sur une grille, animés, deux couleurs chacun, et l'arène au choix ;
+- un écran partagé en option, comme dans Super Butoden : chacun sa moitié, à la même taille, avec un petit radar ;
 - de vrais noms : MEGA SANGOKU est redevenu Goku SSJ3, PETIT COEUR est redevenu Piccolo ;
 - un championnat avec un nom par joueur (sept lettres) et la bonne manette pour chacun ;
 - un mode Croissance refait : l'adversaire se choisit par son niveau, et il y a une vraie fin ;
@@ -30,7 +31,7 @@ Projet gratuit, sans lien avec Bandai ni la Toei. **Aucun fichier du jeu n'est f
 ## In English
 
 A free fan patch (romhack) that rebuilds *Dragon Ball Z: Ultimate Battle 22* on PS1: 60 fps fights, real ki beams,
-combos and supers, a 22-chapter Story mode with the scenes the West never got, subtitled Japanese voices, 27 fighters,
+combos and supers, an optional split screen with a radar, a 22-chapter Story mode with the scenes the West never got, subtitled Japanese voices, 27 fighters,
 a tournament with player names, a rebuilt Build Up mode, new menus and auto save.
 
 **Page: https://soaresden.github.io/DBZ-UltimateUltimate-Battle-22/en/**
