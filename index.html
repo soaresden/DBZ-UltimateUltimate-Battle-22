@@ -148,6 +148,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
  .fente>div{min-height:7rem;padding:.6rem}.pas{gap:.2rem;margin-bottom:.5rem}.pas svg{width:1.7rem;height:1.7rem}td{padding:.14rem 0}kbd{height:1.6rem;min-width:1.6rem}.faq button{min-height:34px;padding:0}.faq p{padding-bottom:.3rem;line-height:1.3}.sept{margin-top:.5rem}.petit{margin-top:.4rem}.fiche img{max-height:52vh;width:auto;max-width:100%}.fiche .t{font-size:1.7rem}
  #v-jouer:has(.fente:not([data-etat=pret])) :is(.pas,.petit){display:none}
 }
+@media(min-aspect-ratio:1/1) and (max-height:340px){#v-aide .t{display:none}}
 @media(prefers-reduced-motion:reduce){body{animation:none}.boule,.ki i,.menu svg,.sept button{transition:none}}
 </style>
 </head>
@@ -236,7 +237,8 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 <div><button aria-expanded="false">Qu’est-ce que je récupère&nbsp;?</button><p>Le même format que le tien&nbsp;: un .chd pour un .chd, un .bin avec son .cue pour un .bin.</p></div>
 <div><button aria-expanded="false">Où est ma partie&nbsp;?</button><p>Sur la carte mémoire de la fente 1, dans un bloc à elle. Histoire, options et noms reviennent tout seuls au démarrage.</p></div>
 <div><button aria-expanded="false">Comment avoir les 27 combattants&nbsp;?</button><p>Finis le mode Histoire, ou passe de 22 à 27 dans Options, Jeu.</p></div>
-<div><button aria-expanded="false">Et mes anciennes sauvegardes d’état&nbsp;?</button><p>Celles de l’émulateur contiennent l’ancien jeu&nbsp;: repars d’un vrai démarrage.</p></div></div></section>
+<div><button aria-expanded="false">Et mes anciennes sauvegardes d’état&nbsp;?</button><p>Celles de l’émulateur contiennent l’ancien jeu&nbsp;: repars d’un vrai démarrage.</p></div>
+<div><button aria-expanded="false">J’ai déjà patché&nbsp;: quoi de neuf&nbsp;?</button><p>Gotenks SSJ3 jouable, avec R1 à la sélection. Corrigés&nbsp;: la couleur 2 au championnat, la couleur gardée en Croissance, l’écran brouillé de Build Up en anglais. Repars du disque d’origine.</p></div></div></section>
 </div>
 <footer class="bas"><p id="dit"></p><button class="b" id="retour" hidden><kbd class="r">△</kbd>Retour</button><a class="b" id="code" href="https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22">GitHub</a></footer>
 </main>
@@ -250,7 +252,7 @@ const va=v=>{corps.dataset.vue=v;for(const s of document.querySelectorAll('.vue'
 lignes.forEach((b,i)=>{b.onmouseenter=()=>choisit(i);b.onfocus=()=>choisit(i);b.onclick=()=>{va(b.dataset.va);$('retour').focus({preventScroll:true})}});
 const menu=()=>{va('menu');lignes[ligne].focus({preventScroll:true})};$('retour').onclick=menu;
 // les sept boules
-const F=[["Enfin fluide", "60 images par seconde, des poses qui se fondent l’une dans l’autre, des coups qui répondent."], ["De vrais rayons", "Kamehameha, Final Flash, Makankosappo : chaque attaque a retrouvé sa forme et sa couleur."], ["Combos et supers", "Deux coups, puis R1 : ça s’enchaîne. Barre de ki pleine, R1 et carré : ton super. Tous les coups sont dans la pause."], ["Le mode Histoire", "22 chapitres sur le dos de Shenron, 358 répliques en japonais sous-titrées, et une vraie fin."], ["Ton combat", "27 combattants, deux couleurs chacun, l’arène au choix. Et un écran partagé avec radar, à activer dans la pause."], ["Le championnat", "Jusqu’à huit joueurs, chacun son nom. Select change de côté, donc de manette."], ["Et tout le reste", "Croissance refaite, 22 ou 27 combattants, lecteur de musiques, carte mémoire à gérer, sauvegarde automatique."]],sept=document.querySelector('.sept'),img=$('photo');let fiche=0;
+const F=[["Enfin fluide", "60 images par seconde, des poses qui se fondent l’une dans l’autre, des coups qui répondent."], ["De vrais rayons", "Kamehameha, Final Flash, Makankosappo : chaque attaque a retrouvé sa forme et sa couleur."], ["Combos et supers", "Deux coups, puis R1 : ça s’enchaîne. Barre de ki pleine, R1 et carré : ton super. Tous les coups sont dans la pause."], ["Le mode Histoire", "22 chapitres sur le dos de Shenron, 358 répliques en japonais sous-titrées, et une vraie fin."], ["Ton combat", "27 combattants, deux couleurs chacun, l’arène au choix. Gotenks SSJ3 jouable : R1 à la sélection. Et un écran partagé avec radar, à activer dans la pause."], ["Le championnat", "Jusqu’à huit joueurs, chacun son nom. Select change de côté, donc de manette."], ["Et tout le reste", "Croissance refaite, 22 ou 27 combattants, lecteur de musiques, carte mémoire à gérer, sauvegarde automatique."]],sept=document.querySelector('.sept'),img=$('photo');let fiche=0;
 sept.innerHTML=F.map((f,i)=>`<button role="tab" aria-label="${f[0]}"><svg><use href="#b${i+1}"/></svg></button>`).join('');
 const montre=i=>{fiche=(i+7)%7;const f=F[fiche];img.src=`img/${fiche+1}.webp`;img.alt=f[0];$('f-titre').textContent=f[0].toUpperCase();$('f-texte').textContent=f[1];[...sept.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===fiche);if(k===fiche)b.classList.add('vue_')});if([...sept.children].every(b=>b.classList.contains('vue_')))$('dit').textContent='Les sept boules sont réunies !'};
 sept.onclick=e=>{const b=e.target.closest('button');if(b)montre([...sept.children].indexOf(b))};img.onclick=()=>montre(fiche+1);

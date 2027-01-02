@@ -148,6 +148,7 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
  .fente>div{min-height:7rem;padding:.6rem}.pas{gap:.2rem;margin-bottom:.5rem}.pas svg{width:1.7rem;height:1.7rem}td{padding:.14rem 0}kbd{height:1.6rem;min-width:1.6rem}.faq button{min-height:34px;padding:0}.faq p{padding-bottom:.3rem;line-height:1.3}.sept{margin-top:.5rem}.petit{margin-top:.4rem}.fiche img{max-height:52vh;width:auto;max-width:100%}.fiche .t{font-size:1.7rem}
  #v-jouer:has(.fente:not([data-etat=pret])) :is(.pas,.petit){display:none}
 }
+@media(min-aspect-ratio:1/1) and (max-height:340px){#v-aide .t{display:none}}
 @media(prefers-reduced-motion:reduce){body{animation:none}.boule,.ki i,.menu svg,.sept button{transition:none}}
 </style>
 </head>
@@ -236,7 +237,8 @@ kbd.x,kbd.o,kbd.c,kbd.r{border-radius:50%;padding:0;color:#fff;font-size:1.02rem
 <div><button aria-expanded="false">What do I get?</button><p>The same format as yours: a .chd for a .chd, a .bin with its .cue for a .bin.</p></div>
 <div><button aria-expanded="false">Where is my game saved?</button><p>On the memory card in slot 1, in a block of its own. Story, options and names come back by themselves at start-up.</p></div>
 <div><button aria-expanded="false">How do I get all 27 fighters?</button><p>Finish Story mode, or switch from 22 to 27 in Options, Game.</p></div>
-<div><button aria-expanded="false">What about my old save states?</button><p>The emulator’s save states hold the old game: start again from a real boot.</p></div></div></section>
+<div><button aria-expanded="false">What about my old save states?</button><p>The emulator’s save states hold the old game: start again from a real boot.</p></div>
+<div><button aria-expanded="false">I already patched mine: what’s new?</button><p>Gotenks SSJ3 is playable: R1 on the select screen. Fixed: the garbled Build Up screen, color 2 in the tournament, and the color your Build Up fighter lost on loading. Start again from the original disc.</p></div></div></section>
 </div>
 <footer class="bas"><p id="dit"></p><button class="b" id="retour" hidden><kbd class="r">△</kbd>Back</button><a class="b" id="code" href="https://github.com/soaresden/DBZ-UltimateUltimate-Battle-22">GitHub</a></footer>
 </main>
@@ -250,7 +252,7 @@ const va=v=>{corps.dataset.vue=v;for(const s of document.querySelectorAll('.vue'
 lignes.forEach((b,i)=>{b.onmouseenter=()=>choisit(i);b.onfocus=()=>choisit(i);b.onclick=()=>{va(b.dataset.va);$('retour').focus({preventScroll:true})}});
 const menu=()=>{va('menu');lignes[ligne].focus({preventScroll:true})};$('retour').onclick=menu;
 // les sept boules
-const F=[["Smooth at last", "60 frames per second, poses that blend into each other, moves that answer."], ["Real beams", "Kamehameha, Final Flash, Makankosappo: every attack has its own shape and color back."], ["Combos and supers", "Two hits, then R1: it links. Full ki bar, R1 and square: your super. Every move is listed in the pause menu."], ["A Story mode", "22 chapters along Shenron’s back, 358 subtitled Japanese lines, and a real ending."], ["Your fight", "27 fighters, two colors each, and you pick the arena. Plus a split screen with a radar: turn it on in the pause menu."], ["The tournament", "Up to eight players, each with a name. Select switches sides, and pads with them."], ["And all the rest", "Build Up rebuilt, 22 or 27 fighters, a music player, a memory card manager, auto save."]],sept=document.querySelector('.sept'),img=$('photo');let fiche=0;
+const F=[["Smooth at last", "60 frames per second, poses that blend into each other, moves that answer."], ["Real beams", "Kamehameha, Final Flash, Makankosappo: every attack has its own shape and color back."], ["Combos and supers", "Two hits, then R1: it links. Full ki bar, R1 and square: your super. Every move is listed in the pause menu."], ["A Story mode", "22 chapters along Shenron’s back, 358 subtitled Japanese lines, and a real ending."], ["Your fight", "27 fighters, two colors each, and you pick the arena. Gotenks SSJ3 is playable: R1 on the select screen. Plus a split screen with a radar: turn it on in the pause menu."], ["The tournament", "Up to eight players, each with a name. Select switches sides, and pads with them."], ["And all the rest", "Build Up rebuilt, 22 or 27 fighters, a music player, a memory card manager, auto save."]],sept=document.querySelector('.sept'),img=$('photo');let fiche=0;
 sept.innerHTML=F.map((f,i)=>`<button role="tab" aria-label="${f[0]}"><svg><use href="#b${i+1}"/></svg></button>`).join('');
 const montre=i=>{fiche=(i+7)%7;const f=F[fiche];img.src=`../img/${fiche>1?'en/':''}${fiche+1}.webp`;img.alt=f[0];$('f-titre').textContent=f[0].toUpperCase();$('f-texte').textContent=f[1];[...sept.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===fiche);if(k===fiche)b.classList.add('vue_')});if([...sept.children].every(b=>b.classList.contains('vue_')))$('dit').textContent='You have all seven balls!'};
 sept.onclick=e=>{const b=e.target.closest('button');if(b)montre([...sept.children].indexOf(b))};img.onclick=()=>montre(fiche+1);
